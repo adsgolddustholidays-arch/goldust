@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Thank You | GoldDust Kashmir Srinagar</title>
+  <meta name="robots" content="noindex, nofollow">
+  <link rel="icon" type="image/png" href="images/logo.png">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <style>
+    .ty-main {
+      min-height: calc(100vh - 180px);
+      background: linear-gradient(180deg, #ffffff 0%, #f7f8fb 100%);
+      display: flex;
+      align-items: center;
+      padding-block: 44px;
+    }
+    .ty-card {
+      max-width: 580px;
+      margin: 0 auto;
+      border-radius: 26px;
+      padding: 32px 24px;
+      text-align: center;
+    }
+    .ty-check {
+      width: 64px;
+      height: 64px;
+      margin: 0 auto 16px;
+      border-radius: 9999px;
+      background: #ecfdf5;
+      border: 2px solid #22c55e;
+      color: #16a34a;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .ty-title {
+      font-size: 28px;
+      font-weight: 800;
+      color: var(--slate-900);
+      margin-bottom: 8px;
+    }
+    .ty-sub {
+      margin: 0 auto 20px;
+      font-size: 15px;
+      color: var(--slate-500);
+      max-width: 460px;
+    }
+    .ty-summary {
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: 16px;
+      padding: 16px 18px;
+      margin-bottom: 22px;
+      text-align: left;
+      display: grid;
+      gap: 8px;
+      font-size: 13.5px;
+    }
+    .ty-summary-row {
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      border-bottom: 1px dashed #e2e8f0;
+      padding-bottom: 6px;
+    }
+    .ty-summary-row:last-child {
+      border-bottom: 0;
+      padding-bottom: 0;
+    }
+    .ty-summary-row span {
+      color: var(--slate-500);
+    }
+    .ty-summary-row strong {
+      color: var(--slate-900);
+      text-align: right;
+    }
+    .ty-actions {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 12px;
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container-wrap header-inner">
+      <a href="index.html" class="brand-link" aria-label="GoldDust Kashmir Home">
+        <img src="images/logo.png" alt="GoldDust Kashmir Logo" class="brand-logo" width="150" height="77">
+      </a>
+    </div>
+  </header>
+
+  <main class="ty-main">
+    <div class="container-wrap">
+      <section class="soft-card ty-card" aria-live="polite">
+        <div class="ty-check" aria-hidden="true">
+          <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+        </div>
+
+        <div class="section-kicker">Enquiry Received</div>
+        <h1 class="ty-title">Thank You!</h1>
+        <p class="ty-sub">Thank you! Our Kashmir expert will call you shortly on your number with a customised itinerary and best price.</p>
+
+        <div class="ty-summary" id="tySummary" hidden></div>
+
+        <div class="ty-actions">
+          <a id="tyWhatsappBtn" href="https://wa.me/918493907781" target="_blank" rel="noopener noreferrer" class="whatsapp-solid-btn">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.52 3.48A11.86 11.86 0 0 0 12.06 0C5.48 0 .14 5.34.14 11.92c0 2.1.55 4.16 1.6 5.97L0 24l6.27-1.64a11.9 11.9 0 0 0 5.79 1.48h.01c6.58 0 11.92-5.34 11.92-11.92 0-3.18-1.24-6.17-3.47-8.44z"/></svg>
+            Send Details on WhatsApp
+          </a>
+          <a href="tel:+918493907781" class="gradient-btn slim-btn">Call +91 84939 07781</a>
+          <a href="index.html" class="outline-pink-btn">← Back to Packages</a>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container-wrap">
+      <div class="footer-bottom" style="margin-top: 0; border-top: 0; padding-top: 0;">
+        <span>© 2026 GoldDust Kashmir. All rights reserved.</span>
+        <span>Prepared by Aasif Khan</span>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      const params = new URLSearchParams(window.location.search);
+      const name = params.get('name') || '';
+      const phone = params.get('phone') || '';
+      const month = params.get('month') || '';
+      const travellers = params.get('travellers') || '';
+      const pkg = params.get('package') || '';
+
+      const rows = [
+        ['Name', name],
+        ['Phone / WhatsApp', phone ? '+91 ' + phone : ''],
+        ['Travel Month', month],
+        ['Travellers', travellers],
+        ['Package', pkg]
+      ].filter(([, val]) => val);
+
+      const summaryEl = document.getElementById('tySummary');
+      if (summaryEl && rows.length) {
+        summaryEl.hidden = false;
+        summaryEl.innerHTML = rows
+          .map(([label, val]) => {
+            const div = document.createElement('div');
+            div.className = 'ty-summary-row';
+            const s = document.createElement('span');
+            s.textContent = label;
+            const b = document.createElement('strong');
+            b.textContent = val;
+            div.appendChild(s);
+            div.appendChild(b);
+            return div.outerHTML;
+          })
+          .join('');
+      }
+
+      const waLines = [
+        'Hi GoldDust Kashmir, I just submitted an enquiry:',
+        name ? 'Name: ' + name : '',
+        phone ? 'Phone: +91 ' + phone : '',
+        month ? 'Travel Month: ' + month : '',
+        travellers ? 'Travellers: ' + travellers : '',
+        pkg ? 'Package: ' + pkg : ''
+      ].filter(Boolean);
+
+      const waBtn = document.getElementById('tyWhatsappBtn');
+      if (waBtn) {
+        waBtn.href = 'https://wa.me/918493907781?text=' + encodeURIComponent(waLines.join('\n'));
+      }
+    })();
+  </script>
+</body>
+</html>
