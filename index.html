@@ -119,6 +119,35 @@
       <a href="#top" class="brand-link" aria-label="GoldDust Kashmir Home">
         <img src="images/logo.webp" alt="GoldDust Kashmir Logo" class="brand-logo" width="150" height="77" fetchpriority="high" decoding="sync">
       </a>
+
+      <button class="nav-toggle" id="nav-toggle" type="button" aria-expanded="false" aria-controls="main-nav" aria-label="Open menu">
+        <span></span><span></span><span></span>
+      </button>
+
+      <nav class="main-nav" id="main-nav" aria-label="Main">
+        <ul class="nav-list">
+          <li><a href="#top" class="nav-link">Home</a></li>
+          <li class="nav-dropdown">
+            <button type="button" class="nav-link nav-dropdown-btn" aria-expanded="false" aria-controls="nav-packages">
+              Packages <span class="nav-caret" aria-hidden="true">&#9662;</span>
+            </button>
+            <ul class="nav-submenu" id="nav-packages">
+              <li><a href="#pkg-winter">Kashmir Winter Tour <span>5N/6D</span></a></li>
+              <li><a href="#pkg-srinagar-gulmarg-pahalgam">Srinagar Gulmarg Pahalgam <span>5N/6D</span></a></li>
+              <li><a href="#pkg-family">Kashmir Family Tour <span>4N/5D</span></a></li>
+              <li><a href="#pkg-honeymoon">Kashmir Honeymoon <span>6N/7D</span></a></li>
+              <li><a href="#pkg-couple">Kashmir Couple Tour <span>4N/5D</span></a></li>
+              <li><a href="#pkg-group">Kashmir Group Tour <span>5N/6D</span></a></li>
+              <li class="nav-submenu-all"><a href="#packages">View all packages &rarr;</a></li>
+            </ul>
+          </li>
+          <li><a href="#why-us" class="nav-link">Why Us</a></li>
+          <li><a href="#reviews" class="nav-link">Reviews</a></li>
+          <li><a href="#faq" class="nav-link">FAQ</a></li>
+          <li><a href="#office" class="nav-link">Contact</a></li>
+        </ul>
+        <a href="tel:+918493907781" class="nav-call">&#128222; Call Now</a>
+      </nav>
     </div>
   </header>
 
@@ -271,7 +300,7 @@
 
         <div class="packages-grid">
           <!-- 1. Kashmir Winter Tour Package -->
-          <article class="package-card">
+          <article class="package-card" id="pkg-winter">
             <div class="package-image-wrap">
               <img src="images/winter-tour.webp" alt="Snowy pine valley and mountain peaks for Kashmir Winter Tour Package" loading="lazy" width="720" height="480" decoding="async">
               <span class="package-chip--top">✨ Customizable</span>
@@ -319,7 +348,7 @@
           </article>
 
           <!-- 2. Srinagar Gulmarg Pahalgam Package -->
-          <article class="package-card">
+          <article class="package-card" id="pkg-srinagar-gulmarg-pahalgam">
             <div class="package-image-wrap">
               <img src="images/snow-escape.webp" alt="Couple enjoying snowfall in a pine forest for Srinagar Gulmarg Pahalgam Package" loading="lazy" width="720" height="480" decoding="async">
               <span class="package-chip--top">✨ Customizable</span>
@@ -367,7 +396,7 @@
           </article>
 
           <!-- 6. Kashmir Family Tour Package -->
-          <article class="package-card">
+          <article class="package-card" id="pkg-family">
             <div class="package-image-wrap">
               <img id="family-package-img" src="images/family-package.webp" alt="Happy family riding a colourful shikara on Dal Lake for Kashmir Family Tour Package" loading="lazy" width="720" height="480" decoding="async">
               <span class="package-chip--top">✨ Customizable</span>
@@ -415,7 +444,7 @@
           </article>
 
           <!-- 7. Kashmir Honeymoon Package -->
-          <article class="package-card">
+          <article class="package-card" id="pkg-honeymoon">
             <div class="package-image-wrap">
               <img src="images/honeymoon.webp" alt="Romantic couple overlooking snow-dusted pine valley for Kashmir Honeymoon Package" loading="lazy" width="720" height="480" decoding="async">
               <span class="package-chip--top">✨ Customizable</span>
@@ -463,7 +492,7 @@
           </article>
 
           <!-- 4. Kashmir Couple Tour Package -->
-          <article class="package-card">
+          <article class="package-card" id="pkg-couple">
             <div class="package-image-wrap">
               <img src="images/couple-tour.webp" alt="Shikara on Dal Lake at sunset with snowy mountains in Srinagar" loading="lazy" width="720" height="480" decoding="async">
               <span class="package-chip--top">✨ Customizable</span>
@@ -510,7 +539,7 @@
           </article>
 
           <!-- 5. Kashmir Group Tour Package (Best Selling) -->
-          <article class="package-card">
+          <article class="package-card" id="pkg-group">
             <div class="package-image-wrap">
               <img id="group-tour-img" src="images/group-tour.webp" alt="Group enjoying snow and skiing on snowy mountain slopes for Kashmir Group Tour Package" loading="lazy" width="720" height="480" decoding="async">
               <span class="package-chip--top-hot">Best Selling</span>

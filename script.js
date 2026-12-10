@@ -15,6 +15,61 @@
     syncHeader();
   }
 
+  // 1b. Navigation menu (mobile toggle + packages dropdown)
+  const navToggle = document.getElementById('nav-toggle');
+  const mainNav = document.getElementById('main-nav');
+  const navDropdown = document.querySelector('.nav-dropdown');
+  const navDropdownBtn = document.querySelector('.nav-dropdown-btn');
+
+  const setDropdown = (open) => {
+    if (!navDropdown || !navDropdownBtn) return;
+    navDropdown.classList.toggle('is-open', open);
+    navDropdownBtn.setAttribute('aria-expanded', String(open));
+  };
+
+  const setNav = (open) => {
+    if (!navToggle || !mainNav) return;
+    mainNav.classList.toggle('is-open', open);
+    navToggle.setAttribute('aria-expanded', String(open));
+    navToggle.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
+    if (!open) setDropdown(false);
+  };
+
+  if (navToggle && mainNav) {
+    navToggle.addEventListener('click', () => setNav(!mainNav.classList.contains('is-open')));
+
+    // Close the menu after choosing a link
+    mainNav.querySelectorAll('a').forEach((link) => {
+      link.addEventListener('click', () => {
+        setNav(false);
+        // Desktop: hide the hover menu right away; it can reopen once the mouse leaves and comes back
+        if (navDropdown) {
+          navDropdown.classList.add('is-suppressed');
+          if (document.activeElement) document.activeElement.blur();
+        }
+      });
+    });
+
+    if (navDropdown) {
+      navDropdown.addEventListener('mouseleave', () => navDropdown.classList.remove('is-suppressed'));
+    }
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') setNav(false);
+    });
+
+    document.addEventListener('click', (e) => {
+      if (!e.target.closest('#site-header')) setNav(false);
+    });
+  }
+
+  if (navDropdownBtn) {
+    navDropdownBtn.addEventListener('click', () => {
+      navDropdown.classList.remove('is-suppressed');
+      setDropdown(!navDropdown.classList.contains('is-open'));
+    });
+  }
+
   // 2. Defer Google Maps iframe until user scrolls near the office section
   const lazyIframes = document.querySelectorAll('iframe[data-src]');
   if (lazyIframes.length) {
