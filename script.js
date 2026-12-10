@@ -5,6 +5,7 @@
   'use strict';
 
   const FORMSUBMIT_AJAX = 'https://formsubmit.co/ajax/Ads.golddustholidays@gmail.com';
+  const WEB3FORMS_ACCESS_KEY = ''; // Optional: paste Web3Forms key for Ads.golddustholidays@gmail.com
 
   // 1. Sticky header shadow
   const header = document.getElementById('site-header');
@@ -96,21 +97,6 @@
         submitBtn.textContent = 'Submitting...';
       }
 
-      const data = new FormData(formEl);
-      data.set('phone', '+91 ' + phoneVal);
-
-      const waMessage = [
-        'New Kashmir Enquiry – GoldDust Kashmir:',
-        'Name: ' + nameVal,
-        'Phone: +91 ' + phoneVal,
-        'Travel Month: ' + monthVal,
-        travellersVal ? 'Travellers: ' + travellersVal : '',
-        'Package: ' + pkgVal
-      ]
-        .filter(Boolean)
-        .join('\n');
-      const waUrl = 'https://wa.me/918493907781?text=' + encodeURIComponent(waMessage);
-
       const tyUrl = new URL('thank-you.html', window.location.href);
       tyUrl.searchParams.set('name', nameVal);
       tyUrl.searchParams.set('phone', phoneVal);
@@ -118,28 +104,63 @@
       if (travellersVal) tyUrl.searchParams.set('travellers', travellersVal);
       if (pkgVal) tyUrl.searchParams.set('package', pkgVal);
 
-      // Open WhatsApp with pre-filled lead for +91 84939 07781 synchronously on user submit
-      window.open(waUrl, '_blank', 'noopener');
+      const payload = {
+        name: nameVal,
+        phone: '+91 ' + phoneVal,
+        travel_month: monthVal,
+        travellers: travellersVal || 'Not specified',
+        package: pkgVal,
+        _subject: formEl.querySelector('input[name="_subject"]')?.value || 'New Kashmir Lead – GoldDust Kashmir',
+        _template: formEl.querySelector('input[name="_template"]')?.value || 'table',
+        _captcha: 'false'
+      };
 
       try {
         if (window.location.protocol !== 'file:') {
-          const res = await fetch(FORMSUBMIT_AJAX, {
-            method: 'POST',
-            headers: { Accept: 'application/json' },
-            body: data
-          });
-          if (!res.ok) throw new Error('Submission failed');
-          const result = await res.json().catch(() => null);
-          if (result && (result.success === false || result.success === 'false')) {
-            throw new Error(result.message || 'Form activation required');
+          const controller = new AbortController();
+          const timer = setTimeout(() => controller.abort(), 12000);
+          try {
+            const endpoint = WEB3FORMS_ACCESS_KEY
+              ? 'https://api.web3forms.com/submit'
+              : FORMSUBMIT_AJAX;
+            const requestBody = WEB3FORMS_ACCESS_KEY
+              ? {
+                  access_key: WEB3FORMS_ACCESS_KEY,
+                  subject: payload._subject,
+                  from_name: 'GoldDust Kashmir Website',
+                  name: nameVal,
+                  phone: '+91 ' + phoneVal,
+                  travel_month: monthVal,
+                  travellers: travellersVal || 'Not specified',
+                  package: pkgVal
+                }
+              : payload;
+
+            const res = await fetch(endpoint, {
+              method: 'POST',
+              headers: {
+                'Content-Type': 'application/json',
+                Accept: 'application/json'
+              },
+              body: JSON.stringify(requestBody),
+              signal: controller.signal,
+              keepalive: true
+            });
+            const result = await res.json().catch(() => null);
+            if (!res.ok || (result && (result.success === false || result.success === 'false'))) {
+              throw new Error((result && result.message) || 'Email server error (' + res.status + ')');
+            }
+          } finally {
+            clearTimeout(timer);
           }
         }
         popupHandled = true;
         if (thankYouEl) thankYouEl.classList.add('is-visible');
         window.location.href = tyUrl.href;
       } catch (_err) {
-        // Fallback: native POST to FormSubmit (triggers activation on first live use & redirects via _next)
-        formEl.submit();
+        if (errorEl) {
+          errorEl.textContent = 'Email service is temporarily unavailable. Please try again or call +91 84939 07781.';
+        }
       } finally {
         if (submitBtn) {
           submitBtn.disabled = false;
