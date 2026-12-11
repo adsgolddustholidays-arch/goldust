@@ -170,10 +170,27 @@
         _captcha: 'false'
       };
 
+      // Standard FormSubmit POST: the browser sends the form to FormSubmit, which emails the lead
+      // and then redirects to the thank-you page (_next). No AJAX timeout, so no false error message.
+      if (!WEB3FORMS_ACCESS_KEY && window.location.protocol !== 'file:') {
+        const nextInput = formEl.querySelector('input[name="_next"]');
+        if (nextInput) nextInput.value = tyUrl.href;
+        popupHandled = true;
+        HTMLFormElement.prototype.submit.call(formEl);
+        // Re-enable the button if the user comes back with the browser Back button
+        window.addEventListener('pageshow', () => {
+          if (submitBtn) {
+            submitBtn.disabled = false;
+            submitBtn.textContent = originalText;
+          }
+        }, { once: true });
+        return;
+      }
+
       try {
         if (window.location.protocol !== 'file:') {
           const controller = new AbortController();
-          const timer = setTimeout(() => controller.abort(), 12000);
+          const timer = setTimeout(() => controller.abort(), 30000);
           try {
             const endpoint = WEB3FORMS_ACCESS_KEY
               ? 'https://api.web3forms.com/submit'
@@ -198,8 +215,7 @@
                 Accept: 'application/json'
               },
               body: JSON.stringify(requestBody),
-              signal: controller.signal,
-              keepalive: true
+              signal: controller.signal
             });
             const result = await res.json().catch(() => null);
             if (!res.ok || (result && (result.success === false || result.success === 'false'))) {
